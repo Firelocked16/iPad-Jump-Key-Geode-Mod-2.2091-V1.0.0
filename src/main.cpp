@@ -1,32 +1,36 @@
 #include <Geode/Geode.hpp>
-#include <Geode/modify/CCKeyboardDispatcher.hpp>
 
 using namespace geode::prelude;
 
-class $modify(iPadJumpKeyHook, cocos2d::CCKeyboardDispatcher) {
-    bool dispatchKeyboardMSG(enumKeyCodes key, bool down, bool repeat, double timestamp) {
-        if (!repeat) {
-            if (key == KEY_Space) {
-                if (auto bgl = GJBaseGameLayer::get()) {
-                    if (auto lel = LevelEditorLayer::get()) {
-                        if (lel->m_playbackMode != PlaybackMode::Playing) {
-                            return CCKeyboardDispatcher::dispatchKeyboardMSG(key, down, repeat, timestamp);
-                        }
-                    }
-                    bgl->handleButton(down, 1, true);
-                    return true;
-                }
-            }
+$execute {
+    listenForKeybindSettingPresses("jump-key", [](Keybind const& keybind, bool down, bool repeat, double timestamp) {
+        if (repeat) return ListenerResult::Propagate;
 
-            if (down && key == KEY_Z) {
-                if (auto pl = PlayLayer::get()) {
-                    if (pl->m_isPracticeMode) {
-                        pl->markCheckpoint();
-                        return true;
-                    }
-                }
+        if (auto pl = PlayLayer::get()) {
+            pl->handleButton(down, 1, true);
+            return ListenerResult::Stop;
+        }
+
+        if (auto lel = LevelEditorLayer::get()) {
+            if (lel->m_playbackMode == PlaybackMode::Playing) {
+                lel->handleButton(down, 1, true);
+                return ListenerResult::Stop;
             }
         }
-        return CCKeyboardDispatcher::dispatchKeyboardMSG(key, down, repeat, timestamp);
-    }
-};
+
+        return ListenerResult::Propagate;
+    });
+
+    listenForKeybindSettingPresses("checkpoint-key", [](Keybind const& keybind, bool down, bool repeat, double timestamp) {
+        if (!down || repeat) return ListenerResult::Propagate;
+
+        if (auto pl = PlayLayer::get()) {
+            if (pl->m_isPracticeMode) {
+                pl->markCheckpoint();
+                return ListenerResult::Stop;
+            }
+        }
+
+        return ListenerResult::Propagate;
+    });
+}
