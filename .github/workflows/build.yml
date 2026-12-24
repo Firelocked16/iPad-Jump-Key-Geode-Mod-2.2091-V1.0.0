@@ -9,14 +9,21 @@ on:
 jobs:
   build-ios:
     name: Build iOS
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
 
       - name: Build iOS .geode
+        id: build
         uses: geode-sdk/build-geode-mod@main
         with:
-          platform: ios
+          target: iOS
           sdk: v6.1.0
+
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPadKeyboardJump-iOS
+          path: ${{ steps.build.outputs.build-output }}
