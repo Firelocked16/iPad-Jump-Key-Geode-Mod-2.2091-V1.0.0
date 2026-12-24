@@ -16,14 +16,8 @@ jobs:
           submodules: recursive
 
       - name: Build iOS .geode
-        id: build
-        uses: geode-sdk/build-geode-mod@main
+        uses: geode-sdk/build-geode-mod-docker@v1
         with:
-          target: iOS
-          sdk: v6.1.0
-
-      - name: Upload .geode artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: iPadKeyboardJump-iOS
-          path: ${{ steps.build.outputs.build-output }}
+          target: ios
+          sdk: given
+          upload: true
