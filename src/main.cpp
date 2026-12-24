@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/CCKeyboardDispatcher.hpp>
+#include <Geode/modify/EditorUI.hpp>
 
 using namespace geode::prelude;
 
@@ -24,12 +25,6 @@ class $modify(iPadJumpKeyHook, cocos2d::CCKeyboardDispatcher) {
                     pl->handleButton(down, 1, true);
                     return true;
                 }
-                if (auto lel = LevelEditorLayer::get()) {
-                    if (lel->m_playbackMode == PlaybackMode::Playing) {
-                        lel->handleButton(down, 1, true);
-                        return true;
-                    }
-                }
             }
 
             if (down && matchesSettingKey("checkpoint-key", key, KEY_Z)) {
@@ -42,5 +37,27 @@ class $modify(iPadJumpKeyHook, cocos2d::CCKeyboardDispatcher) {
             }
         }
         return CCKeyboardDispatcher::dispatchKeyboardMSG(key, down, repeat, timestamp);
+    }
+};
+
+class $modify(iPadEditorJumpHook, EditorUI) {
+    void keyDown(enumKeyCodes key, double timestamp) {
+        if (m_editorLayer && m_editorLayer->m_playbackMode == PlaybackMode::Playing) {
+            if (matchesSettingKey("jump-key", key, KEY_Space)) {
+                m_editorLayer->handleButton(true, 1, true);
+                return;
+            }
+        }
+        EditorUI::keyDown(key, timestamp);
+    }
+
+    void keyUp(enumKeyCodes key, double timestamp) {
+        if (m_editorLayer && m_editorLayer->m_playbackMode == PlaybackMode::Playing) {
+            if (matchesSettingKey("jump-key", key, KEY_Space)) {
+                m_editorLayer->handleButton(false, 1, true);
+                return;
+            }
+        }
+        EditorUI::keyUp(key, timestamp);
     }
 };
