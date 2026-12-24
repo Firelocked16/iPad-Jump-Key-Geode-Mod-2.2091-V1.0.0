@@ -33,4 +33,15 @@ $execute {
 
         return ListenerResult::Propagate;
     });
+
+    listenForKeybindSettingPresses("restart-key", [](Keybind const& keybind, bool down, bool repeat, double timestamp) {
+        if (!down || repeat) return ListenerResult::Propagate;
+
+        if (auto pl = PlayLayer::get()) {
+            pl->resetLevel();
+            return ListenerResult::Stop;
+        }
+
+        return ListenerResult::Propagate;
+    });
 }
