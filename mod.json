@@ -1,0 +1,22 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "ios": "2.2091",
+        "win": "2.2091",
+        "mac": "2.2091",
+        "android": "2.2091"
+    },
+    "id": "firelocked16.ipad-keyboard-jump",
+    "name": "iPad Keyboard Jump",
+    "version": "v1.0.0",
+    "developer": "Firelocked16",
+    "description": "Enables Bluetooth hardware keyboard jumping on iPad/iOS! Defaults to Spacebar and lets you bind any custom jump key directly in the mod settings.",
+    "settings": {
+        "jump-key": {
+            "type": "keybind",
+            "name": "Jump Key",
+            "description": "Tap to bind any Bluetooth keyboard key to jump (defaults to Spacebar).",
+            "default": "Space"
+        }
+    }
+}
