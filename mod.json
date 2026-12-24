@@ -5,7 +5,7 @@
     },
     "id": "firelocked16.ipad-keyboard-jump",
     "name": "iPad Keyboard Jump",
-    "version": "v1.1.0",
+    "version": "v1.1.1",
     "developer": "Firelocked16",
     "description": "Lets you jump with Spacebar (or any custom keybind) on an iPad Bluetooth keyboard in levels, Practice Mode, and Editor Playtesting, plus a Practice Mode checkpoint keybind.",
     "settings": {
